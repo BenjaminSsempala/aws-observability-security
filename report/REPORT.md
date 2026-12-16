@@ -10,6 +10,8 @@ The app runs on a single EC2 instance (Amazon Linux 2023, `t3.small`) built with
 
 Systems Manager was tried first for Ansible, but it needed a plugin, a transfer bucket and extra permissions, so SSH was used instead. Systems Manager was kept as a trusted channel for installing the public key and checking the host key.
 
+![Deployment architecture](../docs/architecture.png)
+
 ## Monitoring and alerting
 
 Prometheus scrapes the app and Node Exporter every 15 seconds; both targets are UP. The Grafana dashboard, its provider and the alert rule are provisioned from files in the repository, so the deployed dashboard is the submitted JSON. The panels show:
